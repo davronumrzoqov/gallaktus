@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Davron — Koinot AI Portfolio</title>
+<meta name="description" content="Davron — Frontend developer, Telegram bot & game developer. Koinot AI cinematic 3D portfolio." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-title">INITIALIZING KOINOT AI LINK</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+  <div class="loader-status" id="loaderStatus">Calibrating sensors</div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<canvas id="webgl-bg"></canvas>
+
+
+<div class="hud hud-tl">
+  SECTOR <span class="accent" id="hudSector">01</span> / 07<br>
+  <span class="label">STATUS:</span> NOMINAL<br>
+  <span class="label">VELOCITY:</span> <span id="hudVel">0.00</span>c
+</div>
+<div class="hud hud-tr">
+  <span class="label">COORD</span><br>
+  X <span id="hudX">000.0</span><br>
+  Y <span id="hudY">000.0</span><br>
+  Z <span id="hudZ">000.0</span>
+</div>
+<div class="hud hud-bl">
+  <span class="label">SCROLL PROGRESS</span><br>
+  <span id="hudScroll">0%</span>
+</div>
+<div class="hud hud-br">
+  <span class="label">SYSTEM</span> // PORTFOLIO.EXE<br>
+  <span class="label">BUILD</span> 2026.06
+</div>
+
+<div class="lang-switcher" id="langSwitcher">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="uz">UZ</button>
+  <button class="lang-btn" data-lang="ru">RU</button>
+</div>
+
+<div class="navdots" id="navdots">
+  <button data-target="hero" data-label="ORIGIN" class="active"></button>
+  <button data-target="about" data-label="ABOUT"></button>
+  <button data-target="skills" data-label="SKILLS"></button>
+  <button data-target="projects" data-label="PROJECTS"></button>
+  <button data-target="timeline" data-label="TIMELINE"></button>
+  <button data-target="achievements" data-label="ACHIEVEMENTS"></button>
+  <button data-target="contact" data-label="CONTACT"></button>
+</div>
+
+<div class="content">
+
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="eyebrow hero-eyebrow">KOINOT AI · TRANSMISSION INCOMING</div>
+      <h1 class="hero-name">Hello, I am<br><span class="accent">Davron</span></h1>
+      <div class="hero-roles">
+        <div class="role"><span class="bracket">&lt;</span> Frontend Developer <span class="bracket">/&gt;</span></div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>Descend</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">01</span> / TRANSMISSION LOG</div>
+        <h2>About the Architect</h2>
+      </div>
+      <div class="about-grid">
+        <div class="data-panel glass">
+          <div class="data-row"><span class="k">Name</span><span class="v">Davron</span></div>
+          <div class="data-row"><span class="k">Age</span><span class="v">—</span></div>
+          <div class="data-row"><span class="k">Location</span><span class="v">Uzbekistan</span></div>
+          <div class="data-row"><span class="k">Experience</span><span class="v">— years</span></div>
+          <div class="data-row"><span class="k">Focus</span><span class="v">Frontend, Bots & Game Dev</span></div>
+          <div class="data-row"><span class="k">Status</span><span class="v">Available for missions</span></div>
+        </div>
+        <div class="bio-panel glass">
+          <span class="quote-mark">// KOINOT AI BIOGRAPHY.LOG</span>
+          <p>I build interfaces and tools that feel like they belong in worlds bigger than the screen — from Telegram bots that help people navigate, to browser games with real physics, to interfaces with a cinematic edge.</p>
+          <p>Lately I've been deep in 3D web experiences, Python-based Telegram bots, and polished React UI components — calling this corner of my work Koinot AI, the cosmos-themed system behind everything I ship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">02</span> / SYSTEMS ONLINE</div>
+        <h2>Skills in Orbit</h2>
+      </div>
+      <div class="skills-stage" id="skillsStage"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">03</span> / CHARTED WORLDS</div>
+        <h2>Projects Galaxy</h2>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">04</span> / FLIGHT RECORDER</div>
+        <h2>Experience Timeline</h2>
+      </div>
+      <div class="timeline-track" id="timelineTrack"></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">05</span> / MILESTONES</div>
+        <h2>Achievements</h2>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-inner">
+      <div>
+        <div class="section-head">
+          <div class="eyebrow"><span class="num">06</span> / OPEN CHANNEL</div>
+          <h2>Contact Station</h2>
+        </div>
+        <form class="contact-form glass" id="contactForm">
+          <div class="form-field">
+            <label>Your name</label>
+            <input type="text" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-field">
+            <label>Your email</label>
+            <input type="email" placeholder="jane@domain.com" required>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea placeholder="Tell me about your mission..." required></textarea>
+          </div>
+          <button type="submit" class="send-btn">Transmit Message</button>
+        </form>
+      </div>
+      <div style="padding-top:90px;">
+        <div class="channels">
+          <a href="https://github.com/davronumrzoqov" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">GITHUB</span><span class="c-arrow">↗</span></a>
+          <a href="https://www.linkedin.com/in/davronbek-umrzoqov-b1a842394/" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">LINKEDIN</span><span class="c-arrow">↗</span></a>
+          <a href="https://web.telegram.org/a/#7148649538" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">TELEGRAM</span><span class="c-arrow">↗</span></a>
+          <a href="https://myaccount.google.com/?hl=en&utm_source=OGB&utm_medium=act&gar=WzJd&pli=1" class="channel-link glass"><span class="c-name">EMAIL</span><span class="c-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 DAVRON — KOINOT AI — TRANSMITTED FROM DEEP SPACE</footer>
+
+</div>
+
+
+<!-- ---------- AI Assistant Widget ---------- -->
+<div class="ai-toggle" id="aiToggle"><span class="dot"></span>AI</div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <span>KOINOT AI<span class="sub">Davron haqida yordamchi</span></span>
+    <span class="ai-close" id="aiClose">✕</span>
+  </div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-suggest" id="aiSuggest"></div>
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="Savolingizni yozing..." autocomplete="off" />
+    <button id="aiSend">YUBOR</button>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var switcher = document.getElementById('langSwitcher');
+  if(switcher){
+    switcher.addEventListener('click', function(e){
+      var btn = e.target.closest('.lang-btn');
+      if(btn && window.__applyLang) window.__applyLang(btn.getAttribute('data-lang'));
+    });
+  }
+});
+</script>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
