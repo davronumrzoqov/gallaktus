@@ -740,6 +740,20 @@ footer{
    RESPONSIVE — MOBILE & TABLET
    ============================================================ */
 
+/* Ultra-small mobile (360px) */
+@media (max-width: 360px){
+  .lang-switcher{ top:8px; padding:1px; }
+  .lang-btn{ padding:3px 6px; font-size:8px; }
+  .section-inner{ padding:40px 0; width:96vw; }
+  .section-head h2{ font-size:clamp(1.3rem,5.5vw,1.8rem); }
+  .data-row{ font-size:11px; padding:8px 0; }
+  .skill-chip{ font-size:9px; padding:4px 8px; }
+  .project-card{ padding:16px 14px; }
+  .hero-name{ font-size:1.6rem; }
+  .hero-roles .role{ font-size:0.65rem; }
+}
+
+/* Small mobile (360px - 480px) */
 @media (max-width: 480px){
   .hero-name{ font-size:clamp(1.8rem, 12vw, 2.6rem); }
   .hero-roles .role{ font-size:0.7rem; }
@@ -786,6 +800,7 @@ footer{
 @media (min-width:481px) and (max-width:768px){
   .hero-name{ font-size:clamp(2.2rem, 8vw, 3.6rem); }
   .section-inner{ width:94vw; }
+  .section-head{ margin-bottom:40px; }
   .section-head h2{ font-size:clamp(1.6rem,4.5vw,2.4rem); }
 
   .skills-stage{ height:380px; }
@@ -795,6 +810,18 @@ footer{
 
   .data-panel{ padding:24px 22px; }
   .bio-panel{ padding:26px 24px; }
+  
+  .projects-grid{ grid-template-columns:1fr; gap:18px; }
+  .achievements-grid{ grid-template-columns:1fr; gap:16px; }
+  
+  #contact .section-inner{ grid-template-columns:1fr; padding-bottom:100px; }
+  .contact-form{ padding:32px; }
+  .channels{ flex-direction:column; gap:14px; }
+  
+  .timeline-track{ padding-left:32px; }
+  .timeline-item{ padding-bottom:40px; }
+  
+  .hud-bl, .hud-br{ font-size:10px; bottom:28px; }
 }
 
 @media (max-width:480px){
@@ -812,10 +839,15 @@ footer{
   .ai-input-row input{ font-size:14px; }
 }
 
-@media (min-width:1400px){
-  .section-inner{ width:min(1200px, 88vw); }
-  .hero-name{ font-size:clamp(4rem, 7vw, 8rem); }
-  .skills-stage{ height:640px; }
+@media (min-width:1440px){
+  .section-inner{ width:min(1200px, 90vw); }
+  .hero-name{ font-size:clamp(4rem, 8vw, 8rem); }
+  .skills-stage{ height:660px; }
+  .projects-grid{ grid-template-columns:repeat(2,1fr); gap:28px; }
+  .achievements-grid{ grid-template-columns:repeat(2,1fr); gap:24px; }
+  #contact .section-inner{ grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:stretch; }
+  .contact-form{ padding:40px; }
+  .channels{ flex-direction:column; gap:16px; }
 }
 
 @media (pointer:coarse){
