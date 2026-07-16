@@ -1,7 +1,26 @@
 import * as THREE from 'three';
 
+/**
+ * KOINOT AI - 3D Cinematic Portfolio
+ * 
+ * A WebGL-powered portfolio website featuring:
+ * - Dynamic 3D scene with procedural planets, nebulae, and space elements
+ * - Scroll-driven camera navigation through 7 portfolio sections
+ * - Multi-language support (EN, UZ, RU)
+ * - Reduced motion support for accessibility
+ * - Mobile-optimized WebGL rendering
+ * - Interactive AI assistant widget
+ * - Responsive design (mobile, tablet, desktop)
+ * 
+ * Main Components:
+ * - SpaceEngine: THREE.js scene management and WebGL rendering
+ * - Dynamic content rendering via i18n translations
+ * - GSAP ScrollTrigger for scroll-based animations
+ * - Responsive media queries for all device sizes
+ */
+
 /* ============================================================
-   SHADERS
+   SHADERS & WEBGL MATERIALS
    ============================================================ */
 
 const planetVertex = /* glsl */`
@@ -85,7 +104,12 @@ const atmosphereFragment = /* glsl */`
 `;
 
 /* ============================================================
-   SCENE ENGINE
+   SCENE ENGINE — 3D WebGL Rendering
+    
+   Manages THREE.js scene initialization, object creation,
+   animation loops, and camera movement driven by scroll progress.
+   Automatically scales particle counts and rendering quality
+   based on device capabilities and user preferences.
    ============================================================ */
 
 class SpaceEngine {
@@ -658,7 +682,14 @@ class SpaceEngine {
 }
 
 
-/* ===================== MAIN ===================== */
+/* ============================================================
+    MAIN INITIALIZATION — Engine startup & Device Setup
+    
+    Instantiates the THREE.js SpaceEngine and starts animation loop.
+    Device detection for mobile/tablet optimization already occurs
+    in SpaceEngine constructor (reduces particles & disables WebGL
+    on mobile, respects prefers-reduced-motion for accessibility).
+    ============================================================ */
 
 window.__applyLang = applyLang;
 
@@ -841,7 +872,11 @@ revealOnScroll('.channel-link');
 revealOnScroll('.achievement-card');
 
 /* ============================================================
-   SKILLS ORBIT
+   SKILLS RENDERING — Dynamic Orbit Layout
+    
+   Renders skills as orbiting chips around a central point.
+   Updates on window resize to maintain responsive layout.
+   Animated with smooth sine-wave bobbing effect.
    ============================================================ */
 const skills = ['Python','JavaScript','HTML','CSS','React','python-telegram-bot','Telegram API','Three.js','WebGL','Game Dev','Linux','Git'];
 const stage = document.getElementById('skillsStage');
@@ -887,7 +922,12 @@ function animateSkills(){
 animateSkills();
 
 /* ============================================================
-   PROJECTS
+   PROJECTS & ACHIEVEMENTS — Portfolio Showcase
+    
+   Displays professional projects with descriptions, tags, and
+   visual branding. Achievements highlight notable accomplishments
+   with emoji icons and descriptions in multiple languages.
+   All content is dynamically generated from data objects.
    ============================================================ */
 const projects = [
   {
@@ -985,7 +1025,12 @@ function renderAchievements(lang){
 }
 
 /* ============================================================
-   CONTACT FORM
+   CONTACT FORM — Formspree Integration
+    
+   Handles form submission with immediate user feedback.
+   Form automatically submits to Formspree (mwpzvkyl) without
+   requiring backend infrastructure. Backend email delivery
+   handled by Formspree service.
    ============================================================ */
 document.getElementById('contactForm').addEventListener('submit', (e)=>{
   const btn = e.target.querySelector('.send-btn');

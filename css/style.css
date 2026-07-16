@@ -1,12 +1,22 @@
+/* ============================================================
+   COLOR SYSTEM & THEME VARIABLES
+   ============================================================ */
 :root{
+  /* Background Colors */
   --void:#05060d;
   --deep:#0a0e1a;
+  
+  /* Panel & Border Colors */
   --panel:rgba(14,18,32,0.55);
   --panel-border:rgba(120,150,255,0.18);
+  
+  /* Primary Colors */
   --blue:#5b8cff;
   --blue-glow:#7fa3ff;
   --purple:#a06bff;
   --gold:#e8c468;
+  
+  /* Text Colors */
   --white:#f4f6ff;
   --dim:#8893b5;
 }
