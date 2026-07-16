@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Davron — Koinot AI Portfolio</title>
 <meta name="description" content="Davron — Frontend developer, Telegram bot & game developer. Koinot AI cinematic 3D portfolio." />
+<meta name="keywords" content="Frontend, React, WebGL, Three.js, Telegram Bot, Game Dev, Python, JavaScript, Uzbekistan" />
+<meta name="author" content="Davron Umrzoqov" />
+<meta name="theme-color" content="#05060d" />
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Davron — Koinot AI Portfolio" />
+<meta property="og:description" content="Frontend developer, Telegram bot & game developer. Koinot AI cinematic 3D portfolio." />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/64896545?v=4" />
+<meta property="og:url" content="https://davronumrzoqov.github.io/gallaktus" />
+<meta property="og:site_name" content="Koinot AI" />
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Davron — Koinot AI Portfolio" />
+<meta name="twitter:description" content="Frontend developer, Telegram bot & game developer. Koinot AI cinematic 3D portfolio." />
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/64896545?v=4" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%235b8cff'/><circle cx='50' cy='50' r='35' fill='%23050a1a'/><circle cx='50' cy='50' r='8' fill='%23e8c468'/></svg>" />
+
+<!-- Font Preload for Performance -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" as="style">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -145,18 +169,18 @@
           <div class="eyebrow"><span class="num">06</span> / OPEN CHANNEL</div>
           <h2>Contact Station</h2>
         </div>
-        <form class="contact-form glass" id="contactForm">
+        <form class="contact-form glass" id="contactForm" action="https://formspree.io/f/mwpzvkyl" method="POST">
           <div class="form-field">
             <label>Your name</label>
-            <input type="text" placeholder="Jane Doe" required>
+            <input type="text" name="name" placeholder="Jane Doe" required>
           </div>
           <div class="form-field">
             <label>Your email</label>
-            <input type="email" placeholder="jane@domain.com" required>
+            <input type="email" name="email" placeholder="jane@domain.com" required>
           </div>
           <div class="form-field">
             <label>Message</label>
-            <textarea placeholder="Tell me about your mission..." required></textarea>
+            <textarea name="message" placeholder="Tell me about your mission..." required></textarea>
           </div>
           <button type="submit" class="send-btn">Transmit Message</button>
         </form>
@@ -165,8 +189,8 @@
         <div class="channels">
           <a href="https://github.com/davronumrzoqov" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">GITHUB</span><span class="c-arrow">↗</span></a>
           <a href="https://www.linkedin.com/in/davronbek-umrzoqov-b1a842394/" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">LINKEDIN</span><span class="c-arrow">↗</span></a>
-          <a href="https://web.telegram.org/a/#7148649538" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">TELEGRAM</span><span class="c-arrow">↗</span></a>
-          <a href="https://myaccount.google.com/?hl=en&utm_source=OGB&utm_medium=act&gar=WzJd&pli=1" class="channel-link glass"><span class="c-name">EMAIL</span><span class="c-arrow">↗</span></a>
+          <a href="https://t.me/davronumrzoqov" target="_blank" rel="noopener" class="channel-link glass"><span class="c-name">TELEGRAM</span><span class="c-arrow">↗</span></a>
+          <a href="mailto:davronbekumrzoqov6@gmail.com" class="channel-link glass"><span class="c-name">EMAIL</span><span class="c-arrow">↗</span></a>
         </div>
       </div>
     </div>
@@ -181,7 +205,7 @@
 <div class="ai-toggle" id="aiToggle"><span class="dot"></span>AI</div>
 <div class="ai-panel" id="aiPanel">
   <div class="ai-head">
-    <span>KOINOT AI<span class="sub">Davron haqida yordamchi</span></span>
+    <span>KOINOT AI<span class="sub" id="aiSubtitle">Assistant about Davron</span></span>
     <span class="ai-close" id="aiClose">✕</span>
   </div>
   <div class="ai-body" id="aiBody"></div>

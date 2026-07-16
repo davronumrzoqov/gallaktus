@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davronumrzoqov.github.io/gallaktus/sitemap.xml

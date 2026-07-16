@@ -95,14 +95,17 @@ class SpaceEngine {
     this.mouse = new THREE.Vector2(0,0);
     this.targetMouse = new THREE.Vector2(0,0);
     this.scrollProgress = 0;
+    
+    // Mobile detection for performance
+    this.isMobile = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !this.isMobile,
       alpha: false,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.isMobile ? 1 : 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -402,7 +405,7 @@ class SpaceEngine {
   }
 
   _buildMeteors(){
-    const count = 22;
+    const count = this.isMobile ? 6 : 22;
     this.meteors = [];
     const group = new THREE.Group();
     for(let i=0;i<count;i++){
@@ -430,7 +433,7 @@ class SpaceEngine {
   }
 
   _buildDust(){
-    const count = 1400;
+    const count = this.isMobile ? 400 : 1400;
     const geo = new THREE.BufferGeometry();
     const positions = new Float32Array(count*3);
     for(let i=0;i<count;i++){
@@ -975,16 +978,16 @@ function renderAchievements(lang){
    CONTACT FORM
    ============================================================ */
 document.getElementById('contactForm').addEventListener('submit', (e)=>{
-  e.preventDefault();
   const btn = e.target.querySelector('.send-btn');
   const original = btn.textContent;
   btn.textContent = i18n[currentLang].formSent || 'Transmitted ✓';
   btn.style.filter = 'brightness(1.3)';
+  btn.disabled = true;
   setTimeout(()=>{
-    btn.textContent = i18n[currentLang].formBtn || original;
+   btn.textContent = original;
     btn.style.filter = '';
-    e.target.reset();
-  }, 2200);
+   btn.disabled = false;
+  }, 3000);
 });
 
 /* ============================================================
@@ -1007,6 +1010,7 @@ const i18n = {
     role2: 'Telegram Bot Developer',
     role3: 'Game Developer',
     role4: 'Koinot AI Architect',
+    aiSubtitle: 'Assistant about Davron',
     aboutEyebrow: '01 / TRANSMISSION LOG',
     aboutTitle: 'About the Architect',
     nameLabel: 'Name', nameVal: 'Davron',
@@ -1077,6 +1081,7 @@ const i18n = {
     role2: 'Telegram Bot Dasturchi',
     role3: 'O\'yin Dasturchisi',
     role4: 'Koinot AI Arxitektori',
+    aiSubtitle: 'Davron haqida yordamchi',
     aboutEyebrow: '01 / UZATISH JURNALI',
     aboutTitle: 'Arxitektor haqida',
     nameLabel: 'Ism', nameVal: 'Davron',
@@ -1147,6 +1152,7 @@ const i18n = {
     role2: 'Разработчик Telegram ботов',
     role3: 'Разработчик Игр',
     role4: 'Архитектор Koinot AI',
+    aiSubtitle: 'Ассистент о Давроне',
     aboutEyebrow: '01 / ЖУРНАЛ ПЕРЕДАЧ',
     aboutTitle: 'Об Архитекторе',
     nameLabel: 'Имя', nameVal: 'Даврон',
@@ -1310,6 +1316,22 @@ function applyLang(lang){
   if(aiInput) aiInput.placeholder = t.aiPlaceholder;
   const aiSend = document.getElementById('aiSend');
   if(aiSend) aiSend.textContent = t.aiSend;
+  const aiSubtitle = document.getElementById('aiSubtitle');
+  if(aiSubtitle) aiSubtitle.textContent = t.aiSubtitle;
+  
+  const hudLabels = document.querySelectorAll('.hud .label');
+  if(hudLabels.length > 0){
+    hudLabels[0].textContent = t.hudStatus + ':';
+    if(hudLabels[1]) hudLabels[1].textContent = t.hudVelocity + ':';
+    if(hudLabels[2]) hudLabels[2].textContent = t.hudCoord;
+  }
+  const hudScrollLabel = document.querySelectorAll('.hud-bl .label');
+  if(hudScrollLabel.length > 0) hudScrollLabel[0].textContent = t.hudScroll;
+  const hudSysLabels = document.querySelectorAll('.hud-br .label');
+  if(hudSysLabels.length >= 2){
+    hudSysLabels[0].textContent = t.hudSystem;
+    hudSysLabels[1].textContent = t.hudBuild;
+  }
 
   document.querySelector('.lang-btn.active')?.classList.remove('active');
   document.querySelector(`.lang-btn[data-lang="${lang}"]`)?.classList.add('active');

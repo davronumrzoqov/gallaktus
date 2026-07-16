@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found | Koinot AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #05060d 0%, #0a0e1a 100%);
+      color: #f4f6ff;
+      font-family: 'Space Grotesk', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .error-container {
+      text-align: center;
+      max-width: 600px;
+    }
+    .error-code {
+      font-size: 120px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #5b8cff, #a06bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      font-family: 'Orbitron', sans-serif;
+    }
+    p {
+      font-size: 16px;
+      color: #8893b5;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    .error-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #5b8cff, #a06bff);
+      color: #f4f6ff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+    }
+    .error-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.2);
+    }
+    .footer-text {
+      margin-top: 50px;
+      font-size: 12px;
+      color: #8893b5;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="error-code">404</div>
+    <h1>TRANSMISSION LOST</h1>
+    <p>The page you are looking for has drifted into the void. This sector does not exist in Koinot AI's database.</p>
+    <button class="error-btn" onclick="window.location.href='/'">Return to Portal</button>
+    <div class="footer-text">
+      <p>© 2026 DAVRON — KOINOT AI</p>
+    </div>
+  </div>
+
+  <script>
+    // Redirect to index if accessed with query params (for SPA routing)
+    if (window.location.search) {
+      var path = decodeURIComponent(window.location.pathname);
+      window.history.replaceState(null, null, path.replace(/\/$/, '') + window.location.search);
+    }
+  </script>
+</body>
+</html>
