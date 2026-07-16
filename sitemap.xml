@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="https://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://davronumrzoqov.github.io/gallaktus</loc>
-    <lastmod>2026-07-16</lastmod>
+    <loc>https://davronumrzoqov.github.io/gallaktus/</loc>
+    <lastmod>2026-07-16T08:38:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://avatars.githubusercontent.com/u/64896545?v=4</image:loc>
+      <image:title>Davron - Koinot AI Portfolio</image:title>
+    </image:image>
   </url>
 </urlset>
