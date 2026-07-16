@@ -993,9 +993,10 @@ document.getElementById('contactForm').addEventListener('submit', (e)=>{
   btn.textContent = i18n[currentLang].formSent || 'Transmitted ✓';
   btn.style.filter = 'brightness(1.3)';
   btn.disabled = true;
+  // Form will submit to Formspree automatically
   setTimeout(()=>{
    btn.textContent = original;
-    btn.style.filter = '';
+   btn.style.filter = '';
    btn.disabled = false;
   }, 3000);
 });
