@@ -98,6 +98,7 @@ class SpaceEngine {
     
     // Mobile detection for performance
     this.isMobile = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -545,17 +546,20 @@ class SpaceEngine {
   update(){
     const dt = this.clock.getDelta();
     const t = this.clock.elapsedTime;
+    
+    // Reduce animation speed for users who prefer reduced motion
+    const animSpeed = this.prefersReducedMotion ? 0.1 : 1;
 
     this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.04;
     this.mouse.y += (this.targetMouse.y - this.mouse.y) * 0.04;
 
-    this.planetMats.forEach(mat => { mat.uniforms.uTime.value = t; });
+    this.planetMats.forEach(mat => { mat.uniforms.uTime.value = t * animSpeed; });
 
     this.spinPlanets.forEach(({group, speed, moons, basePos, bob, orbit, bobPhase}) => {
-      group.rotation.y += dt * speed;
+      group.rotation.y += dt * speed * animSpeed;
 
       if(orbit){
-        orbit.angle += dt * orbit.speed;
+        orbit.angle += dt * orbit.speed * animSpeed;
         group.position.set(
           orbit.center[0] + Math.cos(orbit.angle)*orbit.radius,
           orbit.center[1] + Math.sin(orbit.angle*0.6)*orbit.vTilt,
@@ -563,49 +567,49 @@ class SpaceEngine {
         );
       } else if(bob){
         group.position.set(
-          basePos.x + Math.sin(t*0.18 + bobPhase)*2.2,
-          basePos.y + Math.sin(t*0.24 + bobPhase)*1.6,
-          basePos.z + Math.cos(t*0.15 + bobPhase)*2.2
+          basePos.x + Math.sin(t*0.18*animSpeed + bobPhase)*2.2,
+          basePos.y + Math.sin(t*0.24*animSpeed + bobPhase)*1.6,
+          basePos.z + Math.cos(t*0.15*animSpeed + bobPhase)*2.2
         );
       }
 
       moons.forEach(m=>{
-        m.userData.angle += dt * m.userData.speed;
+        m.userData.angle += dt * m.userData.speed * animSpeed;
         const r = m.userData.radius;
         m.position.set(
           Math.cos(m.userData.angle)*r,
           Math.sin(m.userData.angle*0.6)*r*m.userData.tilt*0.3,
           Math.sin(m.userData.angle)*r*0.5
         );
-        m.rotation.y += dt*0.3;
+        m.rotation.y += dt*0.3*animSpeed;
       });
     });
 
     this.blinkLights.forEach(b=>{
-      const k = 0.4 + Math.abs(Math.sin(t*4 + b.phase))*0.6;
+      const k = 0.4 + Math.abs(Math.sin(t*4*animSpeed + b.phase))*0.6;
       b.mat.color.setRGB(k, 0.15*k, 0.15*k);
     });
 
     this.rockets.forEach(r=>{
-      r.position.addScaledVector(r.userData.dir, r.userData.speed*dt);
+      r.position.addScaledVector(r.userData.dir, r.userData.speed*dt*animSpeed);
       r.userData.life -= dt;
       if(r.userData.life <= 0){ this._respawnRocket(r); }
     });
 
-    this.starsFar.rotation.y += dt*0.002;
-    this.starsMid.rotation.y -= dt*0.0035;
-    this.starsNear.rotation.y += dt*0.005;
-    this.nebula.rotation.y += dt*0.001;
-    this.dust.rotation.y += dt*0.0015;
+    this.starsFar.rotation.y += dt*0.002*animSpeed;
+    this.starsMid.rotation.y -= dt*0.0035*animSpeed;
+    this.starsNear.rotation.y += dt*0.005*animSpeed;
+    this.nebula.rotation.y += dt*0.001*animSpeed;
+    this.dust.rotation.y += dt*0.0015*animSpeed;
 
     this.meteors.forEach(m=>{
-      m.position.y -= dt*m.userData.speed;
-      m.position.x -= dt*m.userData.speed*0.6;
+      m.position.y -= dt*m.userData.speed*animSpeed;
+      m.position.x -= dt*m.userData.speed*0.6*animSpeed;
       if(m.position.y < -80){ m.userData.reset(); }
     });
 
     if(this.blackhole){
-      this.blackhole.children[0].rotation.z += dt*0.4;
+      this.blackhole.children[0].rotation.z += dt*0.4*animSpeed;
     }
 
     this._updateCamera(t);
@@ -812,13 +816,19 @@ document.querySelectorAll('.navdots button').forEach(btn=>{
 /* ============================================================
    GSAP SCROLL REVEALS
    ============================================================ */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function revealOnScroll(selector, opts={}){
   document.querySelectorAll(selector).forEach((el)=>{
-    gsap.fromTo(el, {opacity:0, y:40}, {
-      opacity:1, y:0, duration:1, ease:'power3.out',
-      scrollTrigger:{trigger:el, start:'top 85%'},
-      ...opts
-    });
+   if(prefersReducedMotion){
+     gsap.to(el, {opacity:1, y:0, duration:0.1});
+   } else {
+     gsap.fromTo(el, {opacity:0, y:40}, {
+       opacity:1, y:0, duration:1, ease:'power3.out',
+       scrollTrigger:{trigger:el, start:'top 85%'},
+       ...opts
+     });
+   }
   });
 }
 revealOnScroll('.section-head');
@@ -865,11 +875,11 @@ window.addEventListener('resize', layoutSkills);
 
 let skillTime = 0;
 function animateSkills(){
-  skillTime += 0.006;
+  skillTime += prefersReducedMotion ? 0.001 : 0.006;
   document.querySelectorAll('.skill-chip').forEach((chip, i)=>{
     const baseX = parseFloat(chip.dataset.baseX);
     const baseY = parseFloat(chip.dataset.baseY);
-    const offset = Math.sin(skillTime + i) * 8;
+    const offset = Math.sin(skillTime + i) * (prefersReducedMotion ? 1 : 8);
     chip.style.top = (baseY + offset) + 'px';
   });
   requestAnimationFrame(animateSkills);
